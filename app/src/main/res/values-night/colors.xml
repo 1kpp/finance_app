@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="budget_on_background">#FFFFFFFF</color>
+    <color name="budget_on_surface">#E6FFFFFF</color>
+    <color name="budget_surface">#FF1E1E1E</color>
+    <color name="budget_text_secondary">#B3FFFFFF</color>
+</resources>
