@@ -23,6 +23,7 @@ import com.example.budget.databinding.ItemMonthRowBinding
 import com.example.budget.format.MoneyFormat
 import com.example.budget.ui.FinanceViewModelFactory
 import com.example.budget.ui.add.AddTransactionFragment
+import com.example.budget.data.stats.savingsPercent
 import com.example.budget.ui.format.HeroTotals
 import com.example.budget.ui.format.bindHero
 import com.example.budget.ui.report.MonthlyReportFragment
@@ -104,7 +105,29 @@ class TransactionsFragment : Fragment() {
             renderHero()
             applyScreenMode()
         }
-        viewModel.periodTotals.observe(viewLifecycleOwner) { renderHero() }
+        viewModel.periodTotals.observe(viewLifecycleOwner) { totals ->
+            renderHero()
+            binding.savings.text = totals.savingsPercent?.let { getString(R.string.savings_rate, it) }
+                ?: getString(R.string.no_income)
+        }
+        binding.yearToggle.isChecked = viewModel.showYear
+        binding.yearToggle.setOnCheckedChangeListener { _, checked ->
+            viewModel.showYear = checked
+            bindTrend(viewModel.monthDynamics.value.orEmpty())
+        }
+        viewModel.spendingPace.observe(viewLifecycleOwner) { pace ->
+            val days = minOf(pace.current.size, pace.previous.size)
+            binding.paceTitle.text = getString(R.string.pace_title, PeriodLabels.month(pace.month))
+            binding.paceChart.show(
+                (1..maxOf(pace.month.lengthOfMonth(), pace.previous.size)).map { it.toString() },
+                listOf(PeriodLabels.monthName(pace.month.minusMonths(1)), PeriodLabels.monthName(pace.month)),
+                listOf(pace.previous, pace.current), true
+            )
+            binding.paceDetail.text = if (days == 0) "" else getString(
+                R.string.pace_detail, days, MoneyFormat.format(pace.current[days - 1]),
+                MoneyFormat.format(pace.previous[days - 1])
+            )
+        }
         viewModel.canStepForward.observe(viewLifecycleOwner) { can ->
             binding.buttonNextPeriod.visibility = if (can) View.VISIBLE else View.INVISIBLE
         }
@@ -325,8 +348,22 @@ class TransactionsFragment : Fragment() {
         }
     }
 
+    private fun bindTrend(months: List<MonthSums>) {
+        if (months.isEmpty()) return
+        val window = months.takeLast(if (viewModel.showYear) 12 else 6)
+        binding.trendTitle.text = getString(
+            R.string.trend_title, PeriodLabels.month(window.first().month), PeriodLabels.month(window.last().month)
+        )
+        binding.monthlyChart.show(
+            window.map { PeriodLabels.monthName(it.month).take(3) },
+            listOf(getString(R.string.lists_tab_income), getString(R.string.lists_tab_expense)),
+            listOf(window.map { it.sums.income }, window.map { it.sums.expense }), false
+        )
+    }
+
     /** One row per month; the bar is the month's expenses relative to the most expensive month shown. */
     private fun bindMonths(months: List<MonthSums>) {
+        bindTrend(months)
         val container = binding.statsMonths
         container.removeAllViews()
         if (months.isEmpty()) return

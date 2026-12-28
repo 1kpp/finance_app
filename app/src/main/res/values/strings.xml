@@ -99,4 +99,10 @@
     <string name="backup_import_copy_failed">Не удалось прочитать выбранный файл (скопировано байт: %1$s). Сохраните копию во внутреннюю память телефона, папку «Загрузки» или «Документы», и выберите файл оттуда — не через облако, если снова будет ошибка.</string>
     <string name="backup_import_too_small">Файл пустой или слишком мал (%1$s байт).</string>
     <string name="backup_import_not_sqlite">Файл не похож на базу SQLite (.db).</string>
+    <string name="show_year">Показать 12 месяцев вместо 6</string>
+    <string name="trend_title">Доходы и расходы · %1$s — %2$s</string>
+    <string name="pace_title">Расходы с начала месяца · %1$s</string>
+    <string name="pace_detail">За первые %1$d дн. · %2$s против %3$s месяцем ранее</string>
+    <string name="savings_rate">Сбережения за период · %1$.1f%%</string>
+    <string name="no_income">Сбережения за период · нет доходов</string>
 </resources>

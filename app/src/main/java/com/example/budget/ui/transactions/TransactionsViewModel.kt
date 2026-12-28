@@ -9,6 +9,9 @@ import androidx.lifecycle.viewModelScope
 import com.example.budget.data.FinanceRepository
 import com.example.budget.data.db.TransactionDayRow
 import com.example.budget.data.stats.MonthSums
+import com.example.budget.data.stats.SpendingPace
+import com.example.budget.data.stats.pace
+import com.example.budget.data.stats.sumByMonth
 import com.example.budget.data.stats.TypeSums
 import com.example.budget.data.stats.typeSums
 import com.example.budget.ui.report.ReportPromptStore
@@ -47,6 +50,10 @@ class TransactionsViewModel(
     /** Whether [stepForward] still leads to a period that has begun. */
     private val _canStepForward = MutableLiveData(true)
     val canStepForward: LiveData<Boolean> = _canStepForward
+
+    private val _pace = MutableLiveData<SpendingPace>()
+    val spendingPace: LiveData<SpendingPace> = _pace
+    var showYear = false
 
     private val _monthDynamics = MutableLiveData<List<MonthSums>>(emptyList())
     val monthDynamics: LiveData<List<MonthSums>> = _monthDynamics
@@ -148,7 +155,10 @@ class TransactionsViewModel(
                 val range = currentRange()
                 val rows = repository.transactionsForDateRangeInclusive(range.startInclusive, range.endInclusive)
                 val endMonth = YearMonth.from(range.endInclusive)
-                val monthSums = repository.monthlySums(endMonth.minusMonths(DYNAMICS_MONTHS - 1L), endMonth)
+                val first = endMonth.minusMonths(DYNAMICS_MONTHS - 1L)
+                val amounts = repository.amountsBetween(first.atDay(1), endMonth.atEndOfMonth())
+                val monthSums = amounts.sumByMonth(first, endMonth, ZoneOffset.UTC)
+                val pace = amounts.pace(endMonth, todayUtc(), ZoneOffset.UTC)
                 // The range may have changed while the queries were running; their results are stale then.
                 if (currentRange() != range) return@launch
 
@@ -156,6 +166,7 @@ class TransactionsViewModel(
                 _periodTotals.value = rows.typeSums()
                 _canStepForward.value = range.canStepForward(todayUtc())
                 _monthDynamics.value = monthSums
+                _pace.value = pace
                 _reportPromptMonth.value =
                     reportPromptMonth(YearMonth.now(ZoneOffset.UTC), monthSums, reportPromptStore.seenMonth)
             } catch (e: Exception) {
