@@ -3,6 +3,7 @@ package com.example.budget
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
@@ -31,17 +32,29 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        setSupportActionBar(binding.toolbar)
+
         val navView: BottomNavigationView = binding.navView
         val navController = findNavController(R.id.nav_host_fragment_activity_main)
+        // Вкладка «Добавить» ушла: форма открывается по кнопке «+».
         appBarConfiguration = AppBarConfiguration(
             setOf(
                 R.id.navigation_transactions,
-                R.id.navigation_add,
                 R.id.navigation_lists
             )
         )
         setupActionBarWithNavController(navController, appBarConfiguration)
         navView.setupWithNavController(navController)
+        // Кнопка «+» нужна только на главном экране: в «Справочниках» она означала бы другое.
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            binding.fab.visibility = if (destination.id == R.id.navigation_transactions) View.VISIBLE else View.GONE
+        }
+
+        binding.fab.setOnClickListener {
+            if (navController.currentDestination?.id != R.id.navigation_add) {
+                navController.navigate(R.id.navigation_add)
+            }
+        }
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -60,10 +73,16 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == R.id.action_backup) {
-            findNavController(R.id.nav_host_fragment_activity_main).navigate(R.id.navigation_backup)
-            return true
+        return when (item.itemId) {
+            R.id.action_month_report -> {
+                findNavController(R.id.nav_host_fragment_activity_main).navigate(R.id.navigation_month_report)
+                true
+            }
+            R.id.action_backup -> {
+                findNavController(R.id.nav_host_fragment_activity_main).navigate(R.id.navigation_backup)
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
         }
-        return super.onOptionsItemSelected(item)
     }
 }

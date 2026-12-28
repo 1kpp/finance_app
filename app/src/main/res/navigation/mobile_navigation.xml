@@ -18,10 +18,26 @@
         tools:layout="@layout/fragment_add_transaction" />
 
     <fragment
+        android:id="@+id/navigation_edit_transaction"
+        android:name="com.example.budget.ui.add.AddTransactionFragment"
+        android:label="@string/title_edit_transaction"
+        tools:layout="@layout/fragment_add_transaction">
+        <argument
+            android:name="transactionId"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
         android:id="@+id/navigation_lists"
         android:name="com.example.budget.ui.lists.ListsFragment"
         android:label="@string/title_lists"
         tools:layout="@layout/fragment_lists" />
+
+    <fragment
+        android:id="@+id/navigation_month_report"
+        android:name="com.example.budget.ui.report.MonthlyReportFragment"
+        android:label="@string/title_month_report"
+        tools:layout="@layout/fragment_month_report" />
 
     <fragment
         android:id="@+id/navigation_backup"

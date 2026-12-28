@@ -17,7 +17,7 @@ class FinanceViewModelFactory(
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return when {
             modelClass.isAssignableFrom(TransactionsViewModel::class.java) ->
-                TransactionsViewModel(repository) as T
+                TransactionsViewModel(repository, application) as T
             modelClass.isAssignableFrom(AddTransactionViewModel::class.java) ->
                 AddTransactionViewModel(repository) as T
             modelClass.isAssignableFrom(ListsViewModel::class.java) ->

@@ -64,8 +64,42 @@ interface FinanceDao {
     @Insert
     suspend fun insertTransaction(tx: TransactionEntity): Long
 
+    @Query(
+        """
+        UPDATE transactions
+        SET amount = :amount,
+            type = :type,
+            category = :category,
+            description = :description,
+            tag_id = :tagId
+        WHERE id = :transactionId AND user_id = :userId
+        """
+    )
+    suspend fun updateTransactionById(
+        userId: Long,
+        transactionId: Long,
+        amount: Double,
+        type: String,
+        category: String?,
+        description: String?,
+        tagId: Long?
+    ): Int
+
     @Query("DELETE FROM transactions WHERE id = :transactionId AND user_id = :userId")
     suspend fun deleteTransactionById(userId: Long, transactionId: Long): Int
+
+    @Query(
+        """
+        SELECT t.id AS id, t.user_id AS user_id, t.tag_id AS tag_id, t.amount AS amount,
+               t.type AS type, t.category AS category, t.description AS description,
+               t.created_at AS created_at, tag.name AS tag_name
+        FROM transactions t
+        LEFT JOIN tags tag ON t.tag_id = tag.id
+        WHERE t.user_id = :userId AND t.id = :transactionId
+        LIMIT 1
+        """
+    )
+    suspend fun transactionById(userId: Long, transactionId: Long): TransactionDayRow?
 
     @Query(
         """
@@ -85,6 +119,47 @@ interface FinanceDao {
         startMillis: Long,
         endExclusiveMillis: Long
     ): List<TransactionDayRow>
+
+    @Query(
+        """
+        SELECT created_at, type, amount
+        FROM transactions
+        WHERE user_id = :userId AND created_at >= :startMillis AND created_at < :endExclusiveMillis
+        """
+    )
+    suspend fun amountsBetween(
+        userId: Long,
+        startMillis: Long,
+        endExclusiveMillis: Long
+    ): List<TransactionAmountRow>
+
+    @Query(
+        """
+        SELECT category FROM transactions
+        WHERE user_id = :userId AND type = :type AND category IS NOT NULL AND trim(category) <> ''
+        ORDER BY created_at DESC, id DESC
+        LIMIT 1
+        """
+    )
+    suspend fun lastCategoryByType(userId: Long, type: String): String?
+
+    @Query(
+        """
+        SELECT category AS name, COUNT(*) AS uses
+        FROM transactions
+        WHERE user_id = :userId AND type = :type AND category IS NOT NULL AND trim(category) <> ''
+          AND created_at >= :sinceMillis
+        GROUP BY category
+        ORDER BY uses DESC, name COLLATE NOCASE ASC
+        LIMIT :limit
+        """
+    )
+    suspend fun frequentCategories(
+        userId: Long,
+        type: String,
+        sinceMillis: Long,
+        limit: Int
+    ): List<CategoryUsageRow>
 
     @Query("SELECT COUNT(*) FROM tags WHERE user_id = :userId")
     suspend fun countTags(userId: Long): Long

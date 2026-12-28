@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Карточка-сводка над списком: баланс за период, расход и доход с изменением к прошлому периоду. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardBackgroundColor="@color/budget_surface"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="0dp"
+    app:contentPadding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/heroLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/budget_text_secondary"
+            android:textSize="12sp"
+            tools:text="Баланс за октябрь 2026" />
+
+        <TextView
+            android:id="@+id/heroBalance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/budget_on_background"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            tools:text="+158 574,49 ₽" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="52dp"
+                android:layout_height="wrap_content"
+                android:text="@string/expense"
+                android:textColor="@color/budget_text_secondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/heroExpense"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/budget_expense_bar"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="−533 230,49 ₽" />
+
+            <TextView
+                android:id="@+id/heroDeltaExpense"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:textSize="12sp"
+                android:visibility="gone"
+                tools:text="▼ 9%"
+                tools:visibility="visible" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="52dp"
+                android:layout_height="wrap_content"
+                android:text="@string/income"
+                android:textColor="@color/budget_text_secondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/heroIncome"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/budget_income_bar"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="+691 804,98 ₽" />
+
+            <TextView
+                android:id="@+id/heroDeltaIncome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:textSize="12sp"
+                android:visibility="gone"
+                tools:text="▲ 8%"
+                tools:visibility="visible" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/heroComparison"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/budget_text_secondary"
+            android:textSize="11sp"
+            android:visibility="gone"
+            tools:text="сравнение с прошлым месяцем"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/heroNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/budget_text_secondary"
+            android:textSize="11sp"
+            android:visibility="gone"
+            tools:text="163 операции"
+            tools:visibility="visible" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
