@@ -270,6 +270,12 @@
                     android:paddingBottom="72dp">
 
                     <TextView
+                        android:id="@+id/savings"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" android:textStyle="bold" />
+
+                    <TextView
                         android:id="@+id/statsExpenseCategoryTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -352,6 +358,42 @@
                         android:orientation="vertical"
                         android:paddingBottom="8dp"
                         android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/trendTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" android:textStyle="bold" />
+
+                    <CheckBox
+                        android:id="@+id/yearToggle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" android:text="@string/show_year" />
+
+                    <com.example.budget.ui.transactions.TrendChart
+                        android:id="@+id/monthlyChart"
+                        android:layout_width="match_parent"
+                        android:layout_height="162dp"
+                        android:layout_marginTop="8dp" />
+
+                    <TextView
+                        android:id="@+id/paceTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" android:textStyle="bold" />
+
+                    <com.example.budget.ui.transactions.TrendChart
+                        android:id="@+id/paceChart"
+                        android:layout_width="match_parent"
+                        android:layout_height="162dp"
+                        android:layout_marginTop="8dp" />
+
+                    <TextView
+                        android:id="@+id/paceDetail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" />
 
                     <TextView
                         android:id="@+id/statsMonthsTitle"
